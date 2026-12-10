@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141835-ECBA-oeis-a400168-primorial-gap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_j$ denote the $j$th prime for $j\\ge 1$, and set $P_0=1$ and $P_k=\\prod_{j=1}^{k}p_j$ for $k\\ge 1$. The length of the primorial base representation of a nonnegative integer $m$ is\n$$\nL(m)=\\min\\{k\\in\\mathbb{N}_0:m<P_k\\}.\n$$\nThus $L(0)=0$, and for $m>0$ it is the largest $k\\ge 1$ with $P_{k-1}\\le m$.\n\nFor a positive integer $n$, let $v_p(n)$ be the exponent of the prime $p$ in $n$. Its arithmetic derivative is\n$$\nD(n)=\\sum_{p\\mid n,\\ p\\text{ prime}} v_p(n)\\frac{n}{p}.\n$$\nThe empty sum is zero, so $D(1)=0$. Also set $D(0)=0$. Define $M(1)=0$, and for $n\\ge 2$ let\n$$\nM(n)=\\max_{p^e\\mid n,\\ p\\text{ prime},\\ e\\ge 1}L\\left(\\frac{n}{p^e}\\right).\n$$\nOEIS A400168 is the sequence $a(n)=L(D(n))-M(n)$ for $n\\ge 1$. Does it have a term greater than $1$? Equivalently, is there a positive integer $n$ satisfying\n$$\nL(D(n))>M(n)+1?\n$$",
+          "title": "Karttunen’s OEIS A400168 question on the primorial length gap",
+          "value": "The question asks whether the primorial representation length of the arithmetic derivative can exceed the greatest length of a prime-power divisor quotient by at least two."
+        },
+        "zh": {
+          "statement": "令 $p_j$ 为第 $j$ 个素数（$j\\ge 1$），取 $P_0=1$，并对 $k\\ge 1$ 定义 $P_k=\\prod_{j=1}^{k}p_j$。非负整数 $m$ 的素数累乘进位制表示长度定义为\n$$\nL(m)=\\min\\{k\\in\\mathbb{N}_0:m<P_k\\}.\n$$\n于是 $L(0)=0$，且当 $m>0$ 时，$L(m)$ 为满足 $P_{k-1}\\le m$ 的最大正整数 $k$。\n\n对于正整数 $n$，记 $v_p(n)$ 为素数 $p$ 在 $n$ 的素因数分解中的指数。其算术导数为\n$$\nD(n)=\\sum_{p\\mid n,\\ p\\text{ 为素数}} v_p(n)\\frac{n}{p}.\n$$\n空和取零，故 $D(1)=0$，另规定 $D(0)=0$。定义 $M(1)=0$，且对 $n\\ge 2$ 令\n$$\nM(n)=\\max_{p^e\\mid n,\\ p\\text{ 为素数},\\ e\\ge 1}L\\left(\\frac{n}{p^e}\\right).\n$$\nOEIS A400168 定义为数列 $a(n)=L(D(n))-M(n)$（$n\\ge 1$）。该数列是否存在大于 $1$ 的项？等价地，是否存在正整数 $n$ 满足\n$$\nL(D(n))>M(n)+1?\n$$",
+          "title": "Karttunen 的 OEIS A400168 问题：素数累乘进位制表示长度之差",
+          "value": "这一问题考察算术导数的素数累乘进位制表示长度能否比除去一个素数幂因子后所得商的最大表示长度至少大 2。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "OEIS A400168, revision 8 (23 September 2026), COMMENTS: “Question: Are there terms greater than 1?” NAME, OFFSET and PROG give the definitions and positive-index domain.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen posed the existence question in OEIS A400168. The TrureTuring team registered the problem in issue #11883 on 1 October 2026 and resolved it positively. The fixed theorem D5.S3.Arith.OeisA400168PrimorialGap.result at 5c944556f920f3b2806b458e82866ad0544e7b5b negates the universal bound $L(D(n)) \\le M(n)+1$ for all positive $n$. Its proof uses $n=2^{49}$, at which $L(D(n))=15$ and $M(n)=13$.",
+        "revision": "fe6f780f6f9ba3dff74711b052fe0776cde1beb8",
+        "sha256": "7552620106c15b8079c08f46055eb0936e6b4e385c0486206f8df61f7f55889e"
+      },
+      "state": "preparing",
+      "target_digest": "1dffe57768464d4c0f12f9f2bcec621569f720a9c341997f203f56519fbfc1c8"
+    }
+  }
 }
