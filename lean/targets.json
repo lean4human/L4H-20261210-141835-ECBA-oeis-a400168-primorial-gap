@@ -30,9 +30,9 @@
         ],
         "locator": "OEIS A400168, revision 8 (23 September 2026), COMMENTS: “Question: Are there terms greater than 1?” NAME, OFFSET and PROG give the definitions and positive-index domain.",
         "path": "README.md",
-        "prior_credit": "Antti Karttunen posed the existence question in OEIS A400168. The TrureTuring team registered the problem in issue #11883 on 1 October 2026 and resolved it positively. The fixed theorem D5.S3.Arith.OeisA400168PrimorialGap.result at 5c944556f920f3b2806b458e82866ad0544e7b5b negates the universal bound $L(D(n)) \\le M(n)+1$ for all positive $n$. Its proof uses $n=2^{49}$, at which $L(D(n))=15$ and $M(n)=13$.",
-        "revision": "fe6f780f6f9ba3dff74711b052fe0776cde1beb8",
-        "sha256": "7552620106c15b8079c08f46055eb0936e6b4e385c0486206f8df61f7f55889e"
+        "prior_credit": "Antti Karttunen posed the existence question in OEIS A400168. The Trureturing team registered the question in issue number 11883 on 1 October 2026 and answered it affirmatively. Its fixed formal proof uses the index two raised to the forty-ninth power. The arithmetic derivative has primorial representation length fifteen, and the maximum representation length among the prime-power divisor quotients is thirteen.",
+        "revision": "6299ac8eaa16fd102d4010a523daa0bff03b9909",
+        "sha256": "fbfa78c9e22eadfa7cd82ecaa9e01f6a33d922aa2fae18db7fd374fd0e7e5b63"
       },
       "state": "preparing",
       "target_digest": "1dffe57768464d4c0f12f9f2bcec621569f720a9c341997f203f56519fbfc1c8"
