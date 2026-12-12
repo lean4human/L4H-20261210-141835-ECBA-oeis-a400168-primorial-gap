@@ -24,6 +24,30 @@
           "value": "这一问题考察算术导数的素数累乘进位制表示长度能否比除去一个素数幂因子后所得商的最大表示长度至少大 2。"
         }
       },
+      "review": {
+        "boundary_cases": "The count-zero primorial is one, the length of zero is zero, the derivative of zero and one is zero, and the divisor-quotient maximum for one is zero.",
+        "correspondence": {
+          "conclusion": "The Lean proposition asks for an index where the maximum quotient length plus one is strictly less than the primorial length of the derivative.",
+          "correspondence": "Adding the maximum to both sides of the source comparison gives the strict inequality in the target. The first conjunct places the shared witness in the source domain.",
+          "definitions": "The frozen Lean code uses prime-count primorials, the first strict primorial threshold, the natural factorization sum for the derivative and the finite maximum of lengths over all prime-power divisor quotients.",
+          "hypotheses": "The offset restricts the index to positive integers. The divisor filter requires a prime base and a strictly positive exponent, with divisibility of the shared index.",
+          "reviewer": "site-review-n58oznGEZtru6j1TMr34JZe7DvvMSoUBZbkJhXWG_LU",
+          "scope": "The scope is the sole existence question in the COMMENTS. The source cross-references give component and associated sequences, and the later formal result answers the existence question.",
+          "source_statement": "Karttunen asks in the COMMENTS of OEIS A400168 whether the sequence has a term greater than one. The NAME, OFFSET, FORMULA and PROG fix the term and its domain."
+        },
+        "dependencies": "The frozen definitions use the Mathlib primorial, prime enumeration, natural minimum, factorization, divisor filter and finite supremum. The separate proof citation imports the fixed Trureturing theorem.",
+        "domains": "The index is a positive natural number. The product count, length input, factor exponents, divisors, and output lengths are natural numbers.",
+        "evidence": {
+          "audit_sha256": "326c672cf760651718e799bdcbb71b535297075132b1f2fe88779935260915ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b007a86c44300ec19c84700967b12f2e4794bc7ee03a4913288822a014360eb6"
+        },
+        "nonvacuity": "Every length input has a strict primorial threshold, and every index of at least two has an admissible prime divisor. The target still requires a strict gap at an eligible index.",
+        "preparer": "site-publication-6299ac8eaa16fd102d4010a523daa0bff03b9909",
+        "reviewer": "site-review-n58oznGEZtru6j1TMr34JZe7DvvMSoUBZbkJhXWG_LU",
+        "source_sha256": "fbfa78c9e22eadfa7cd82ecaa9e01f6a33d922aa2fae18db7fd374fd0e7e5b63",
+        "target_digest": "1dffe57768464d4c0f12f9f2bcec621569f720a9c341997f203f56519fbfc1c8"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "6299ac8eaa16fd102d4010a523daa0bff03b9909",
         "sha256": "fbfa78c9e22eadfa7cd82ecaa9e01f6a33d922aa2fae18db7fd374fd0e7e5b63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1dffe57768464d4c0f12f9f2bcec621569f720a9c341997f203f56519fbfc1c8"
     }
   }
