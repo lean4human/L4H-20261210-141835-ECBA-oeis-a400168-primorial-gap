@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-count branch returns one, the empty product in the manuscript.",
+      "clause": "primorial-product",
+      "conclusion": "The resulting primorial multiplies exactly the indicated initial segment of primes.",
+      "definitions": "The count at the successor of a natural number uses the primorial up to the prime at that zero-based index.",
+      "dependencies": "The imported primorial and enumeration of natural primes supply the product and its endpoint.",
+      "hypotheses": "The prime product uses the primes through the prime of the specified rank for each positive count.",
+      "nonvacuity": "Every positive count has a terminal prime because the prime sequence is infinite.",
+      "quantifiers": "The primes are indexed from one, and the primorial products are indexed by all natural counts.",
+      "scope_and_credit": "This normalization interprets the primorial representation length of OEIS A235224 used in Karttunen’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input zero already qualifies at count zero. Equality with a primorial fails the strict test at that count.",
+      "clause": "primorial-length",
+      "conclusion": "For positive inputs, strict growth of primorials gives the equivalent greatest positive index whose preceding primorial fits.",
+      "definitions": "The natural minimum operator selects the first primorial strictly above the input, as in the manuscript.",
+      "dependencies": "This clause uses the primorial product and the natural minimum operator, with no finite cut-off in the minimization.",
+      "hypotheses": "The imported prime lower bound and the primorial lower bound supply a qualifying threshold for each input.",
+      "nonvacuity": "The successor of the input is a qualifying count, so the definition has a witness for every input.",
+      "quantifiers": "The input is any natural number and the minimum ranges over all natural counts starting at zero.",
+      "scope_and_credit": "The length agrees with OEIS A235224 as described by Karttunen’s entry and used in its sequence formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorization supports at zero and one are empty, giving arithmetic derivative zero at both.",
+      "clause": "arithmetic-derivative",
+      "conclusion": "The factorization sum equals the arithmetic derivative in the OEIS program, where the factor of the input can be distributed.",
+      "definitions": "The factorization map contains the prime exponents, and each summand is the exponent times the quotient by its prime.",
+      "dependencies": "Natural factorization, its finite sum, and exact division at prime factors implement the source operation.",
+      "hypotheses": "For a prime in the support the division is exact because that prime divides the input.",
+      "nonvacuity": "For a prime input the sole exponent is one and the quotient is one, so the derivative is one.",
+      "quantifiers": "The displayed factorization sum ranges over prime divisors of each positive input, and Lean defines the function on all naturals.",
+      "scope_and_credit": "This is the arithmetic derivative of OEIS A003415 named in Karttunen’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For input one the sole divisor is one. The prime-power filter removes it and the empty supremum is zero.",
+      "clause": "prime-power-quotient-maximum",
+      "conclusion": "On the finite set of quotient lengths the natural-number supremum returns the maximum with the given zero convention.",
+      "definitions": "The divisors are filtered by the prime-power predicate, and the finite supremum takes the length of the quotient by each.",
+      "dependencies": "This clause uses the natural divisor set, the prime-power predicate, the primorial length and the finite supremum.",
+      "hypotheses": "The prime base and positive exponent are enforced by the prime-power predicate. Membership in the divisor set ensures exact division.",
+      "nonvacuity": "Every natural index of at least two has a prime divisor, which is an admissible first power.",
+      "quantifiers": "For each positive index the maximum ranges over all divisors that are positive powers of primes.",
+      "scope_and_credit": "Karttunen’s entry identifies the complete divisor-quotient maximum as OEIS A400164.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one belongs to the domain and gives sequence value zero. Index zero occurs only in component conventions.",
+      "clause": "positive-index-domain",
+      "conclusion": "Every witness is a positive sequence index with the required strict gap.",
+      "definitions": "The manuscript’s index is the input shared by both the arithmetic derivative and the quotient maximum.",
+      "dependencies": "The domain restriction is expressed by the order on naturals and needs no further source hypothesis.",
+      "hypotheses": "The lower bound is one, following the OEIS offset. It applies to the same index that must satisfy the strict inequality.",
+      "nonvacuity": "The offset leaves every positive integer eligible, including the index cited in the fixed solution.",
+      "quantifiers": "The existential variable ranges over natural numbers and the first conjunct requires the index to be positive.",
+      "scope_and_credit": "The positive-index domain comes from the offset in the original entry and is kept for the full existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the derivative length with the quotient maximum plus one gives a term of one and fails the strict comparison.",
+      "clause": "existence-of-term-above-one",
+      "conclusion": "A term greater than one is equivalent to the derivative length exceeding the other length plus one, in precisely the strict direction shown.",
+      "definitions": "The sequence term is the derivative length minus the greatest prime-power divisor quotient length.",
+      "dependencies": "This comparison uses the two source lengths, natural order and addition of one to the quotient maximum.",
+      "hypotheses": "The positive index feeds both component expressions and has no further restriction on its factorization.",
+      "nonvacuity": "The statement requires a strict gap at a shared index, and the separately cited proof supplies an index realizing it.",
+      "quantifiers": "A single positive natural index must satisfy the displayed strict comparison between the two lengths.",
+      "scope_and_credit": "Karttunen asked the existence question. Trureturing’s later fixed theorem refutes the universal upper bound and gives an affirmative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b007a86c44300ec19c84700967b12f2e4794bc7ee03a4913288822a014360eb6",
+  "repository": "lean4human/L4H-20261210-141835-ECBA-oeis-a400168-primorial-gap",
+  "reviewer_operation": "site-review-n58oznGEZtru6j1TMr34JZe7DvvMSoUBZbkJhXWG_LU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the product and threshold defining the primorial length, the arithmetic derivative, the maximum over all eligible divisor quotients, the positive index from the offset, and the strict existence question in the COMMENTS of A400168. The formulas in the source and the two manuscript statements give the same definitions and boundary conventions. The fixed Trureturing declaration answers the resulting question affirmatively by refuting the universal negative answer. The source cross-references identify component and related sequences, while the COMMENTS contain a single independent question.",
+  "source_digest": "fbfa78c9e22eadfa7cd82ecaa9e01f6a33d922aa2fae18db7fd374fd0e7e5b63",
+  "target_id": "proposition"
+}

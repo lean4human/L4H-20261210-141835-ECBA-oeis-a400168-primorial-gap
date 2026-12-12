@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_j$ denote the $j$th prime for $j\\ge 1$, and set $P_0=1$ and $P_k=\\prod_{j=1}^{k}p_j$ for $k\\ge 1$. The length of the primorial base representation of a nonnegative integer $m$ is",
+      "id": "primorial-product",
+      "lean_fragment": "noncomputable def oeisA400168P : ℕ → ℕ\n  | 0 => 1\n  | k + 1 => primorial (Nat.nth Nat.Prime k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_j$ denote the $j$th prime for $j\\ge 1$, and set $P_0=1$ and $P_k=\\prod_{j=1}^{k}p_j$ for $k\\ge 1$. The length of the primorial base representation of a nonnegative integer $m$ is\n$$\nL(m)=\\min\\{k\\in\\mathbb{N}_0:m<P_k\\}.\n$$\nThus $L(0)=0$, and for $m>0$ it is the largest $k\\ge 1$ with $P_{k-1}\\le m$.",
+      "id": "primorial-length",
+      "lean_fragment": "noncomputable def oeisA400168L (m : ℕ) : ℕ := Nat.find (show ∃ k, m < oeisA400168P k from by\n  refine ⟨m + 1, ?_⟩\n  change m < primorial (Nat.nth Nat.Prime m)\n  exact lt_of_lt_of_le (by omega : m < m + 2)\n    ((Nat.add_two_le_nth_prime m).trans le_primorial_self))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $v_p(n)$ be the exponent of the prime $p$ in $n$. Its arithmetic derivative is\n$$\nD(n)=\\sum_{p\\mid n,\\ p\\text{ prime}} v_p(n)\\frac{n}{p}.\n$$\nThe empty sum is zero, so $D(1)=0$. Also set $D(0)=0$. Define $M(1)=0$, and for $n\\ge 2$ let",
+      "id": "arithmetic-derivative",
+      "lean_fragment": "def oeisA400168D (n : ℕ) : ℕ := n.factorization.sum (fun p e => e * (n / p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty sum is zero, so $D(1)=0$. Also set $D(0)=0$. Define $M(1)=0$, and for $n\\ge 2$ let\n$$\nM(n)=\\max_{p^e\\mid n,\\ p\\text{ prime},\\ e\\ge 1}L\\left(\\frac{n}{p^e}\\right).\n$$",
+      "id": "prime-power-quotient-maximum",
+      "lean_fragment": "noncomputable def oeisA400168M (n : ℕ) : ℕ :=\n  (n.divisors.filter IsPrimePow).sup (fun d => oeisA400168L (n / d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index satisfies $n\\ge 1$. Only prime-power divisors $p^e$ with prime $p$ and integer exponent $e\\ge 1$ occur in the maximum. The empty maximum at $n=1$ equals zero.",
+      "id": "positive-index-domain",
+      "lean_fragment": "  ∃ n : ℕ, 1 ≤ n ∧ oeisA400168M n + 1 < oeisA400168L (oeisA400168D n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "OEIS A400168 is the sequence $a(n)=L(D(n))-M(n)$ for $n\\ge 1$. Does it have a term greater than $1$? Equivalently, is there a positive integer $n$ satisfying\n$$\nL(D(n))>M(n)+1?\n$$",
+      "id": "existence-of-term-above-one",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 1 ≤ n ∧ oeisA400168M n + 1 < oeisA400168L (oeisA400168D n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6299ac8eaa16fd102d4010a523daa0bff03b9909",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the existence of a positive index where the derivative length exceeds the quotient maximum by more than one. It retains the prime-power divisor condition and the source conventions for zero and one.",
+      "credit": "Antti Karttunen posed the question in OEIS A400168. Trureturing later gave an affirmative formal solution at the index two raised to the forty-ninth power, with derivative length fifteen and quotient maximum thirteen.",
+      "motivation": "OEIS A400168 compares the primorial representation length of an arithmetic derivative with the greatest such length among the quotients obtained by removing a prime-power divisor. The question asks whether this difference can reach at least two.",
+      "statement": "Let $p_j$ denote the $j$th prime for $j\\ge 1$, and set $P_0=1$ and $P_k=\\prod_{j=1}^{k}p_j$ for $k\\ge 1$. The length of the primorial base representation of a nonnegative integer $m$ is\n$$\nL(m)=\\min\\{k\\in\\mathbb{N}_0:m<P_k\\}.\n$$\nThus $L(0)=0$, and for $m>0$ it is the largest $k\\ge 1$ with $P_{k-1}\\le m$.\n\nFor a positive integer $n$, let $v_p(n)$ be the exponent of the prime $p$ in $n$. Its arithmetic derivative is\n$$\nD(n)=\\sum_{p\\mid n,\\ p\\text{ prime}} v_p(n)\\frac{n}{p}.\n$$\nThe empty sum is zero, so $D(1)=0$. Also set $D(0)=0$. Define $M(1)=0$, and for $n\\ge 2$ let\n$$\nM(n)=\\max_{p^e\\mid n,\\ p\\text{ prime},\\ e\\ge 1}L\\left(\\frac{n}{p^e}\\right).\n$$\nOEIS A400168 is the sequence $a(n)=L(D(n))-M(n)$ for $n\\ge 1$. Does it have a term greater than $1$? Equivalently, is there a positive integer $n$ satisfying\n$$\nL(D(n))>M(n)+1?\n$$",
+      "title": "Karttunen’s OEIS A400168 question on the primorial length gap"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求存在一个正整数指标，使其算术导数的表示长度超过商的最大表示长度至少二，并保留了原条目对零、一及素数幂因子的约定。",
+      "credit": "Antti Karttunen 在 A400168 条目中提出这一问题。Trureturing 随后以二的四十九次幂为指标给出肯定的形式化解答，其中算术导数的表示长度为十五，商的最大表示长度为十三。",
+      "motivation": "整数数列在线百科全书的 A400168 比较算术导数的素数累乘进位制表示长度和除去一个素数幂因子所得商的最大表示长度。原题问这两个长度之差能否至少为二。",
+      "statement": "令 $p_j$ 为第 $j$ 个素数（$j\\ge 1$），取 $P_0=1$，并对 $k\\ge 1$ 定义 $P_k=\\prod_{j=1}^{k}p_j$。非负整数 $m$ 的素数累乘进位制表示长度定义为\n$$\nL(m)=\\min\\{k\\in\\mathbb{N}_0:m<P_k\\}.\n$$\n于是 $L(0)=0$，且当 $m>0$ 时，$L(m)$ 为满足 $P_{k-1}\\le m$ 的最大正整数 $k$。\n\n对于正整数 $n$，记 $v_p(n)$ 为素数 $p$ 在 $n$ 的素因数分解中的指数。其算术导数为\n$$\nD(n)=\\sum_{p\\mid n,\\ p\\text{ 为素数}} v_p(n)\\frac{n}{p}.\n$$\n空和取零，故 $D(1)=0$，另规定 $D(0)=0$。定义 $M(1)=0$，且对 $n\\ge 2$ 令\n$$\nM(n)=\\max_{p^e\\mid n,\\ p\\text{ 为素数},\\ e\\ge 1}L\\left(\\frac{n}{p^e}\\right).\n$$\nOEIS A400168 定义为数列 $a(n)=L(D(n))-M(n)$（$n\\ge 1$）。该数列是否存在大于 $1$ 的项？等价地，是否存在正整数 $n$ 满足\n$$\nL(D(n))>M(n)+1?\n$$",
+      "title": "Karttunen 的 OEIS A400168 问题：素数累乘进位制表示长度之差"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141835-ECBA-oeis-a400168-primorial-gap",
+  "review_scope": {
+    "boundary_cases": "The count-zero primorial is one, the length of zero is zero, the derivative of zero and one is zero, and the divisor-quotient maximum for one is zero.",
+    "correspondence": {
+      "conclusion": "The Lean proposition asks for an index where the maximum quotient length plus one is strictly less than the primorial length of the derivative.",
+      "correspondence": "Adding the maximum to both sides of the source comparison gives the strict inequality in the target. The first conjunct places the shared witness in the source domain.",
+      "definitions": "The frozen Lean code uses prime-count primorials, the first strict primorial threshold, the natural factorization sum for the derivative and the finite maximum of lengths over all prime-power divisor quotients.",
+      "hypotheses": "The offset restricts the index to positive integers. The divisor filter requires a prime base and a strictly positive exponent, with divisibility of the shared index.",
+      "reviewer": "site-review-n58oznGEZtru6j1TMr34JZe7DvvMSoUBZbkJhXWG_LU",
+      "scope": "The scope is the sole existence question in the COMMENTS. The source cross-references give component and associated sequences, and the later formal result answers the existence question.",
+      "source_statement": "Karttunen asks in the COMMENTS of OEIS A400168 whether the sequence has a term greater than one. The NAME, OFFSET, FORMULA and PROG fix the term and its domain."
+    },
+    "dependencies": "The frozen definitions use the Mathlib primorial, prime enumeration, natural minimum, factorization, divisor filter and finite supremum. The separate proof citation imports the fixed Trureturing theorem.",
+    "domains": "The index is a positive natural number. The product count, length input, factor exponents, divisors, and output lengths are natural numbers.",
+    "nonvacuity": "Every length input has a strict primorial threshold, and every index of at least two has an admissible prime divisor. The target still requires a strict gap at an eligible index.",
+    "preparer": "site-publication-6299ac8eaa16fd102d4010a523daa0bff03b9909",
+    "reviewer": "site-review-n58oznGEZtru6j1TMr34JZe7DvvMSoUBZbkJhXWG_LU",
+    "source_sha256": "fbfa78c9e22eadfa7cd82ecaa9e01f6a33d922aa2fae18db7fd374fd0e7e5b63",
+    "target_digest": "1dffe57768464d4c0f12f9f2bcec621569f720a9c341997f203f56519fbfc1c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "OEIS A400168, revision 8 (23 September 2026), COMMENTS: “Question: Are there terms greater than 1?” NAME, OFFSET and PROG give the definitions and positive-index domain.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen posed the existence question in OEIS A400168. The Trureturing team registered the question in issue number 11883 on 1 October 2026 and answered it affirmatively. Its fixed formal proof uses the index two raised to the forty-ninth power. The arithmetic derivative has primorial representation length fifteen, and the maximum representation length among the prime-power divisor quotients is thirteen.",
+    "revision": "6299ac8eaa16fd102d4010a523daa0bff03b9909",
+    "sha256": "fbfa78c9e22eadfa7cd82ecaa9e01f6a33d922aa2fae18db7fd374fd0e7e5b63"
+  },
+  "source_digest": "fbfa78c9e22eadfa7cd82ecaa9e01f6a33d922aa2fae18db7fd374fd0e7e5b63",
+  "sources": {
+    "README.md": {
+      "sha256": "fbfa78c9e22eadfa7cd82ecaa9e01f6a33d922aa2fae18db7fd374fd0e7e5b63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Primorial\nimport Mathlib.Data.Nat.Factorization.PrimePow\nimport Mathlib.Data.Nat.Find\nimport Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Tactic.NormNum.Prime\n\n/-- Product of the first k primes, with the empty product equal to one. -/\nnoncomputable def oeisA400168P : ℕ → ℕ\n  | 0 => 1\n  | k + 1 => primorial (Nat.nth Nat.Prime k)\n\n/-- Length of the primorial base representation, including zero. -/\nnoncomputable def oeisA400168L (m : ℕ) : ℕ := Nat.find (show ∃ k, m < oeisA400168P k from by\n  refine ⟨m + 1, ?_⟩\n  change m < primorial (Nat.nth Nat.Prime m)\n  exact lt_of_lt_of_le (by omega : m < m + 2)\n    ((Nat.add_two_le_nth_prime m).trans le_primorial_self))\n\n/-- Arithmetic derivative, using the prime factorization. -/\ndef oeisA400168D (n : ℕ) : ℕ := n.factorization.sum (fun p e => e * (n / p))\n\n/-- Maximum of the lengths over all prime-power divisor quotients. -/\nnoncomputable def oeisA400168M (n : ℕ) : ℕ :=\n  (n.divisors.filter IsPrimePow).sup (fun d => oeisA400168L (n / d))\n\n/-- Does OEIS A400168 have a term greater than one? -/\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 1 ≤ n ∧ oeisA400168M n + 1 < oeisA400168L (oeisA400168D n)\n",
+    "state": "preparing",
+    "target_digest": "1dffe57768464d4c0f12f9f2bcec621569f720a9c341997f203f56519fbfc1c8"
+  },
+  "target_id": "proposition"
+}
